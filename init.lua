@@ -122,6 +122,9 @@ do
   --  Schedule the setting after `UiEnter` because it can increase startup-time.
   --  Remove this option if you want your OS clipboard to remain independent.
   --  See `:help 'clipboard'`
+  --  The provider is picked by `lua/custom/clipboard.lua` (OSC 52 in herdr/SSH, clip.exe on WSL, …)
+  --  and must be set before anything initialises the clipboard provider, so it runs now, not later.
+  require('custom.clipboard').setup()
   vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
   -- Enable break indent
